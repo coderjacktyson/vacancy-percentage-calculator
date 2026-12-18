@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vacancy Percentage Calculator</title><style>body{font-family:Arial,sans-serif;max-width:640px;margin:40px auto;padding:20px;line-height:1.6}label{display:block;margin:14px 0 4px}input{width:100%;padding:10px;box-sizing:border-box}button{margin-top:18px;padding:11px 22px;cursor:pointer}#result{font-size:1.25rem;font-weight:bold;margin-top:20px}</style></head>
+<body><h1>Calculate Vacancy Percentage</h1><p>Vacancy percentage = vacant units / total units x 100. Example: 12 vacant units out of 200 total units gives 6% vacancy and 94% occupancy.</p>
+<label for="vacant">Vacant units</label><input id="vacant" type="number" step="any" placeholder="e.g. 12">
+<label for="total">Total units</label><input id="total" type="number" step="any" placeholder="e.g. 200">
+<button id="calc" type="button">Calculate</button><p id="result" aria-live="polite"></p>
+<script>document.getElementById('calc').addEventListener('click',function(){var v=parseFloat(document.getElementById('vacant').value),t=parseFloat(document.getElementById('total').value),r=document.getElementById('result');if(isNaN(v)||isNaN(t)||t<=0||v<0||v>t){r.textContent='Please enter valid values: vacant units cannot exceed total units, and total must be above zero.';return;}var p=v/t*100;r.textContent='Vacancy percentage = '+p.toFixed(2)+'% (occupancy '+(100-p).toFixed(2)+'%)';});</script></body></html>
